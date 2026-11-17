@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison Fournier — Boulangeries du Système solaire depuis 2131</title>
+  <meta name="description" content="Maison Fournier, boulangeries-pâtisseries du Système solaire depuis 2131. Trouvez votre boutique et découvrez sa carte.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%90%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/maison.css">
+</head>
+<body>
+  <div id="entete"></div>
+
+  <main id="main">
+
+    <!-- ============ ACCUEIL ============ -->
+    <section class="hero" id="accueil">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="tag-fresh"><span class="dot" aria-hidden="true"></span> Sorti du four chaque matin, sur chaque monde</span>
+            <h1>Le bon pain, <em>partout</em> dans le Système solaire.</h1>
+            <p class="hero-sub">Depuis 2131, Maison Fournier pétrit, façonne et cuit sur place, de Lyon à Titan. Trouvez votre boutique et découvrez sa carte du moment.</p>
+            <div id="zone-recherche"></div>
+            <div class="hero-cta">
+              <a href="boutiques.html" class="btn btn-outline-crust">Voir toutes les boutiques</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img class="hero-img" src="img/accueil-pains.jpg" width="900" height="1125"
+                 fetchpriority="high" alt="Des miches de pain de campagne et des épis de blé sur un plan de travail">
+            <div class="hero-badge">
+              <span class="emoji" aria-hidden="true">🪐</span>
+              <div>
+                <strong>38&nbsp;412</strong>
+                <span>boutiques dans tout le Système solaire</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scallop" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ NOUVEAUTÉS ============ -->
+    <section class="section products" id="nouveautes">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="eyebrow center">Nouveautés</span>
+          <h2 class="section-title">Cet hiver, <em>au fournil</em></h2>
+          <p class="lead-muted center mx-auto">Les dernières créations de nos chefs, à découvrir dans les boutiques qui les proposent.</p>
+        </div>
+        <div class="product-grid mt-section" id="grille-nouveautes">
+          <p class="chargement">Chargement des nouveautés…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INCONTOURNABLES ============ -->
+    <section class="section" id="incontournables">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="eyebrow center">Les incontournables</span>
+          <h2 class="section-title">Ce que l'on vient chercher <em>chaque matin</em></h2>
+          <p class="lead-muted center mx-auto">Les mêmes recettes, les mêmes gestes, de la Croix-Rousse à Olympus Mons.</p>
+        </div>
+        <div class="product-grid mt-section" id="grille-phares">
+          <p class="chargement">Chargement…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTOIRE ============ -->
+    <section class="section story" id="histoire">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-media reveal">
+            <img class="img-a" src="img/histoire-vitrine.jpg" width="700" height="933" loading="lazy"
+                 alt="Une vitrine de boulangerie garnie de viennoiseries">
+            <img class="img-b" src="img/histoire-croissants.jpg" width="500" height="500" loading="lazy"
+                 alt="Des croissants dorés saupoudrés de farine">
+          </div>
+          <div class="story-copy reveal d1">
+            <span class="eyebrow">Maison Fournier</span>
+            <h2 class="section-title">Une boulangerie lyonnaise, <em>partie loin</em></h2>
+            <p class="lead-muted">Tout a commencé à Lyon en 2131. Aujourd'hui, nos boutiques cuisent leur pain sur la Terre, la Lune, Mars, les lunes de Jupiter et de Saturne et dans une douzaine de stations orbitales.</p>
+            <p>Partout, la même exigence : une pâte pétrie sur place, des fournées tout au long de la journée et des pâtisseries montées le matin même.</p>
+            <div class="stat-row">
+              <div class="stat">
+                <span class="num">2131</span>
+                <span class="lbl">Première fournée</span>
+              </div>
+              <div class="stat">
+                <span class="num">38&nbsp;412</span>
+                <span class="lbl">Boutiques</span>
+              </div>
+              <div class="stat">
+                <span class="num" id="nb-mondes">—</span>
+                <span class="lbl">Mondes et stations</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MONDES ============ -->
+    <section class="section" id="mondes">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="eyebrow center">Nos boutiques</span>
+          <h2 class="section-title">De la Terre à <em>Saturne</em></h2>
+          <p class="lead-muted center mx-auto">Choisissez un monde pour découvrir ses boutiques.</p>
+        </div>
+        <div class="mondes-grid mt-section" id="grille-mondes">
+          <p class="chargement">Chargement…</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="pied"></div>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/pages/accueil.js"></script>
+</body>
+</html>
