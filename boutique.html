@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La carte de la boutique — Maison Fournier</title>
+  <meta name="description" content="Horaires et carte du moment de votre boutique Maison Fournier.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%90%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/maison.css">
+</head>
+<body>
+  <div id="entete"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb-crumb d-flex" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span class="sep">/</span><a href="boutiques.html">Nos boutiques</a><span class="sep">/</span><span id="fil-boutique">Boutique</span></nav>
+        <div id="entete-boutique"><p class="chargement">Chargement de la boutique…</p></div>
+      </div>
+    </section>
+
+    <section class="section-tight products" id="carte">
+      <div class="container">
+        <div class="text-center">
+          <span class="eyebrow center">La carte</span>
+          <h2 class="section-title">En ce moment <em>dans cette boutique</em></h2>
+        </div>
+        <div class="menu-tabs mt-4" id="onglets-categories" role="tablist" aria-label="Familles de produits"></div>
+        <div class="product-grid" id="grille-carte">
+          <p class="chargement">Chargement de la carte…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pied"></div>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/pages/boutique.js"></script>
+</body>
+</html>
