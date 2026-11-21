@@ -47,6 +47,11 @@ export function installerRechercheBoutique(formulaire) {
     champ.setAttribute('aria-expanded', 'true');
   }
 
+  champ.addEventListener('input', () => {
+    const terme = champ.value.trim();
+    if (terme) window.gtag?.('event', 'search', { search_term: terme });
+  });
+
   brancherRecherche(champ, {
     afficher,
     signalerErreur: (erreur) => {

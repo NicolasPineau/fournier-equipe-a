@@ -1,6 +1,6 @@
 // En-tête, pied de page et comportements communs à toutes les pages.
 
-import { ENV } from './config.js';
+import { ENV, API_URL } from './config.js';
 import { echapper } from './format.js';
 import { boutiqueCourante } from './boutique-courante.js';
 
@@ -151,6 +151,7 @@ export function blocErreur(erreur, texte = 'Ce contenu n\'a pas pu être chargé
 }
 
 export function installerCadre(pageActive) {
+  window.gtag?.('set', { transport_url: `${API_URL}/collecte` });
   document.getElementById('entete').outerHTML = entete(pageActive);
   document.getElementById('pied').outerHTML = pied();
   navigationMobile();
