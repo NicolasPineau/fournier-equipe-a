@@ -12,7 +12,7 @@ const PAGES = [
 
 function lienCarte() {
   const b = boutiqueCourante();
-  return b ? `boutique.html?id=${encodeURIComponent(b.id)}` : 'boutiques.html';
+  return b ? `boutique.html?id=${encodeURIComponent(b.id)}` : 'boutique.html';
 }
 
 function entete(pageActive) {

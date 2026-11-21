@@ -5,9 +5,10 @@ import { boutiqueCourante, choisirBoutique } from '../boutique-courante.js';
 import { listeHoraires } from '../horaires.js';
 import { carteProduit } from '../carte-produit.js';
 import { photoBoutique } from '../photo-boutique.js';
+import { gabaritRecherche, installerRechercheBoutique, memoriserMondes } from '../recherche-boutique.js';
 
+// Sans boutique choisie, la page présente le catalogue complet.
 const idBoutique = parametre('id') || boutiqueCourante()?.id;
-if (!idBoutique) window.location.replace('boutiques.html');
 
 const entete = document.getElementById('entete-boutique');
 const grille = document.getElementById('grille-carte');
@@ -77,4 +78,26 @@ async function demarrer() {
   }
 }
 
+async function demarrerSansBoutique() {
+  installerCadre('carte');
+  document.title = 'La carte — Maison Fournier';
+  document.getElementById('fil-boutique').textContent = 'La carte';
+  document.getElementById('titre-carte').innerHTML = 'Toute notre <em>carte</em>';
+  entete.innerHTML = `
+    <h1>La <em>carte</em></h1>
+    <div class="bandeau-choix">
+      <p>Choisissez votre boutique pour voir sa carte et commander</p>
+      <div class="zone-recherche-large">${gabaritRecherche()}</div>
+    </div>`;
+  installerRechercheBoutique(entete.querySelector('form'));
+  mondes().then(memoriserMondes).catch(() => {});
+  try {
+    carte = await produits();
+    afficherCarte();
+  } catch (erreur) {
+    grille.innerHTML = blocErreur(erreur, 'La carte n\'a pas pu être chargée.');
+  }
+}
+
 if (idBoutique) demarrer();
+else demarrerSansBoutique();
