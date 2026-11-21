@@ -20,6 +20,7 @@ sous-dossier (GitHub Pages).
 
 ```
 index.html, boutiques.html, boutique.html, produit.html   pages
+mentions-legales.html, cookies.html                       informations légales
 css/style.css     styles du gabarit
 css/maison.css    composants propres au site
 js/config.js      configuration

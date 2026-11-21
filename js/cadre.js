@@ -82,6 +82,7 @@ function pied() {
       </div>
       <div class="footer-bottom">
         <span>&copy; 2187 Maison Fournier. Tous droits réservés.</span>
+        <span class="footer-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="cookies.html">Cookies et stockage local</a></span>
         <span>Design d'après <a href="https://uicookies.com/" target="_blank" rel="noopener">Crumb de uiCookies</a>.</span>
       </div>
     </div>

@@ -145,3 +145,16 @@
   background: #fbe9ec; border: 1px solid #efc4cd; color: var(--berry-deep);
   border-radius: var(--radius); padding: 1rem 1.2rem; font-size: .95rem;
 }
+
+/* Pages de contenu (mentions légales, cookies) */
+.page-hero-compact { padding: clamp(2rem, 4vw, 3rem) 0 clamp(1.5rem, 3vw, 2.2rem); }
+.page-hero-compact h1 { margin-bottom: 0; }
+.page-legale { max-width: 760px; margin: 0 auto; background: var(--sugar); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.4rem, 4vw, 2.8rem); box-shadow: var(--shadow-sm); }
+.page-legale h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; color: var(--crust); }
+.page-legale h2:first-child { margin-top: 0; }
+.page-legale p, .page-legale li { color: var(--ink-soft); line-height: 1.7; }
+.page-legale-intro { font-size: 1.05rem; }
+.liste-stockage { padding-left: 1.2rem; }
+.liste-stockage li { margin-bottom: .5rem; }
+.page-legale-note { margin-top: 2.4rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: .82rem; font-style: italic; }
+.footer-legal a { margin: 0 .15rem; }
