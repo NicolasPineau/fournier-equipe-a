@@ -47,6 +47,9 @@
 .suggestions-vide { margin: 0; padding: 1rem 1.2rem; color: var(--ink-soft); font-size: .92rem; }
 .hero .shop-search { margin-bottom: 1.6rem; }
 @media (max-width: 860px) { .hero .shop-search { margin-inline: auto; } }
+/* La liste des boutiques déborde du bandeau d'accueil et passe au-dessus de sa frise. */
+.hero { overflow-x: clip; overflow-y: visible; }
+.hero .hero-content:focus-within { z-index: 10; }
 @media (max-width: 560px) { .story-media .img-b { right: 0; } }
 
 /* ---------- Mondes ---------- */
