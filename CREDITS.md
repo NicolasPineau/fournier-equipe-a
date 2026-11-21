@@ -28,6 +28,8 @@ Photos libres de droits publiées sur [Pexels](https://www.pexels.com/) sous la 
 | `img/produits/coffret-macarons.jpg` | Pexels, photo 32682881 — https://www.pexels.com/photo/32682881/ |
 | `img/produits/gateau-trois-chocolats.jpg` | Pexels, photo 34345088 — https://www.pexels.com/photo/34345088/ |
 | `img/produits/tarte-aux-fraises.jpg` | Pexels, photo 32590845 (Nano Erdozain) — https://www.pexels.com/photo/32590845/ |
+| `img/produits/fraisier.jpg` | Pexels, photo 31936366 — https://www.pexels.com/photo/31936366/ |
+| `img/produits/chou-rhubarbe.jpg` | Pexels, photo 14800879 — https://www.pexels.com/photo/14800879/ |
 | `img/produits/buche-chocolat-framboise.jpg` | Pexels, photo 5702933 — https://www.pexels.com/photo/5702933/ |
 | `img/produits/sables-de-noel.jpg` | Pexels, photo 6061698 — https://www.pexels.com/photo/6061698/ |
 | `img/produits/cafe.jpg` | Pexels, photo 685527 — https://www.pexels.com/photo/685527/ |
@@ -35,6 +37,7 @@ Photos libres de droits publiées sur [Pexels](https://www.pexels.com/) sous la 
 | `img/produits/chocolat-chaud.jpg` | Pexels, photo 5419235 (Polina Tankilevitch) — https://www.pexels.com/photo/5419235/ |
 | `img/produits/the-noir.jpg` | Pexels, photo 370018 — https://www.pexels.com/photo/370018/ |
 | `img/produits/jus-d-orange.jpg` | Pexels, photo 6412586 (Tymur Khakimov) — https://www.pexels.com/photo/6412586/ |
+| `img/produits/eau-minerale.jpg` | Pexels, photo 327090 — https://www.pexels.com/photo/327090/ |
 | `img/boutiques/boutique-1.jpg` | Pexels, photo 30667452 — https://www.pexels.com/photo/30667452/ |
 | `img/boutiques/boutique-2.jpg` | Pexels, photo 4824769 — https://www.pexels.com/photo/4824769/ |
 | `img/boutiques/boutique-3.jpg` | Pexels, photo 30667028 — https://www.pexels.com/photo/30667028/ |
@@ -53,5 +56,5 @@ Photos reprises du gabarit Crumb (uiCookies) :
 ## Visuels « Photo à venir »
 
 Les produits suivants n'ont pas encore de photo : un visuel neutre aux couleurs de la maison (généré, sans photo) les remplace.
-`fougasse-olives`, `pain-aux-raisins`, `chausson-aux-pommes`, `flan-patissier`, `tartelette-poussiere-d-etoile`, `fraisier`,
-`chou-rhubarbe`, `buche-praline-noisette`, `buche-vanille-marron`, `pain-d-epices`, `eau-minerale`.
+`fougasse-olives`, `pain-aux-raisins`, `chausson-aux-pommes`, `flan-patissier`, `tartelette-poussiere-d-etoile`,
+`buche-praline-noisette`, `buche-vanille-marron`, `pain-d-epices`.
