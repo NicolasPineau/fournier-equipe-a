@@ -1,0 +1,136 @@
+/* Ecran atelier - Maison Fournier */
+/* Pense pour la tablette accrochee au mur de l'atelier */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #e8e4d8;
+  color: #222;
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 22px;
+}
+
+#entete {
+  background: #3a4a5c;
+  color: #fff;
+  padding: 12px 24px;
+  border-bottom: 4px solid #c8a04a;
+  overflow: hidden;
+}
+
+#titre {
+  float: left;
+  margin: 0;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+#horloge {
+  float: right;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 40px;
+  font-weight: bold;
+  color: #ffe9a8;
+}
+
+#etat {
+  padding: 8px 24px;
+  font-size: 16px;
+  color: #555;
+}
+
+#etat.erreur {
+  background: #b22;
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+#commandes {
+  padding: 0 24px 24px 24px;
+}
+
+.creneau {
+  margin-top: 18px;
+}
+
+.creneau h2 {
+  margin: 0 0 8px 0;
+  padding: 6px 12px;
+  background: #c8a04a;
+  color: #222;
+  font-size: 28px;
+}
+
+.commande {
+  display: inline-block;
+  vertical-align: top;
+  width: 440px;
+  margin: 0 12px 12px 0;
+  background: #fffdf6;
+  border: 2px solid #8a8070;
+  box-shadow: 3px 3px 0 #b8b0a0;
+}
+
+.commande .numero {
+  background: #ddd6c4;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.commande .heure {
+  float: right;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.commande ul {
+  margin: 0;
+  padding: 8px 10px 8px 10px;
+  list-style: none;
+}
+
+.commande li {
+  padding: 4px 0;
+  border-bottom: 1px dotted #bbb;
+}
+
+.commande li:last-child {
+  border-bottom: none;
+}
+
+.quantite {
+  display: inline-block;
+  min-width: 48px;
+  font-weight: bold;
+  font-size: 26px;
+  color: #3a4a5c;
+}
+
+.message {
+  margin: 6px 0 2px 0;
+  padding: 8px 10px;
+  border: 3px dashed #b22;
+  background: #fff3c4;
+  font-size: 24px;
+}
+
+.message b {
+  display: block;
+  font-size: 16px;
+  color: #b22;
+  text-transform: uppercase;
+}
+
+.vide {
+  padding: 40px;
+  text-align: center;
+  font-size: 28px;
+  color: #777;
+}
+
+#pied {
+  padding: 8px 24px;
+  font-size: 12px;
+  color: #888;
+}

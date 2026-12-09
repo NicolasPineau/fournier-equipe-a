@@ -1,0 +1,35 @@
+name: Publication du site
+on:
+  push:
+    branches: [main, recette]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Production (branche main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _site
+      - name: Recette (branche recette)
+        uses: actions/checkout@v4
+        with:
+          ref: recette
+          path: _site/recette
+      - run: rm -rf _site/.git _site/recette/.git _site/.github _site/recette/.github
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
