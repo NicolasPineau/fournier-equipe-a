@@ -3,7 +3,7 @@ import { produit as chargerProduit } from '../api.js';
 import { echapper, prix, parametre, CATEGORIES } from '../format.js';
 import { boutiqueCourante } from '../boutique-courante.js';
 import { blocAllergenes } from '../allergenes.js';
-import { photoProduit } from '../carte-produit.js';
+import { photoProduit, SECOURS_PHOTO } from '../carte-produit.js';
 
 installerCadre('carte');
 
@@ -24,7 +24,7 @@ function afficher(p) {
   fiche.innerHTML = `
     <div class="fiche">
       <div class="fiche-media">
-        <img src="${photoProduit(p)}" width="900" height="675" alt="${echapper(p.nom)}">
+        <img src="${photoProduit(p)}" width="900" height="675" alt="${echapper(p.nom)}" ${SECOURS_PHOTO}>
         ${p.nouveau ? '<span class="pc-badge">Nouveau</span>' : ''}
       </div>
       <div class="fiche-infos">
@@ -32,7 +32,9 @@ function afficher(p) {
         <h1>${echapper(p.nom)}</h1>
         <p class="fiche-desc">${echapper(p.description)}</p>
         <p class="fiche-prix">${prix(p.prix)}</p>
-        ${idBoutique ? '' : '<p><a class="btn btn-berry" href="boutiques.html">Choisir ma boutique</a></p>'}
+        ${idBoutique
+          ? '<p><button type="button" class="btn btn-berry" disabled>Ajouter au panier</button></p>'
+          : '<p><a class="btn btn-berry" href="boutiques.html">Choisir ma boutique</a></p>'}
         ${blocAllergenes(p)}
       </div>
     </div>`;
