@@ -188,6 +188,7 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
   await writeFile(join(RACINE, 'robots.txt'), `User-agent: *
 Disallow: /fournier-equipe-a/panier.html
 Disallow: /fournier-equipe-a/compte.html
+Disallow: /fournier-equipe-a/commandes.html
 Allow: /
 
 Sitemap: ${SITE}sitemap.xml
