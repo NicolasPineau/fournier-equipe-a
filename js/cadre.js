@@ -89,6 +89,8 @@ function pied() {
         <div class="col-lg-4 col-md-6">
           <h4>Le siège</h4>
           <p><strong style="color:var(--cream)">Maison Fournier</strong><br>Lyon, Terre<br>38&nbsp;412 boutiques dans tout le Système solaire</p>
+          <h4>Contact</h4>
+          <p>Service client Maison Fournier, siège de Lyon (Terre).<br>Pour une commande, adressez-vous à votre boutique.</p>
         </div>
       </div>
       <div class="footer-bottom">
