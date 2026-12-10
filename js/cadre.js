@@ -32,8 +32,7 @@ function entete(pageActive) {
 
   const compte = compteConnecte();
   const lienCompte = compte
-    ? `<a href="commandes.html" class="lien-compte">Mes commandes</a>
-       <a href="compte.html" class="lien-compte" title="Mon compte"><span aria-hidden="true">👤</span> ${echapper(compte.prenom)}</a>`
+    ? `<a href="compte.html" class="lien-compte" title="Mon compte"><span aria-hidden="true">👤</span> ${echapper(compte.prenom)}</a>`
     : '<a href="compte.html" class="lien-compte">Se connecter</a>';
   const n = nombreArticles();
   const lienPanier = `<a href="panier.html" class="lien-panier" aria-label="Panier, ${n} article${n > 1 ? 's' : ''}"><span aria-hidden="true">🛒</span> <span class="compteur-panier">${n}</span></a>`;
