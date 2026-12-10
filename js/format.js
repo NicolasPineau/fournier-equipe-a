@@ -37,8 +37,3 @@ export function heure(hhmm) {
 export function parametre(nom) {
   return new URLSearchParams(window.location.search).get(nom);
 }
-
-/** Met à jour la description de la page (référencement). */
-export function decrirePage(texte) {
-  document.querySelector('meta[name="description"]')?.setAttribute('content', texte);
-}

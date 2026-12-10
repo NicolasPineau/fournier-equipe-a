@@ -3,16 +3,9 @@
 
 import { JOURS, heure } from './format.js';
 
-const LIBELLES_HEURE = {
-  martien: 'heure de Mars',
-  jovien: 'heure de colonie jovienne',
-  saturnien: 'heure de colonie saturnienne',
-  UTC: 'heure TGS',
-};
-
 /** Précise dans quelle heure sont exprimés les horaires de la boutique. */
-export function libelleHeure(boutique) {
-  return LIBELLES_HEURE[boutique?.fuseau] ?? 'heure locale';
+export function libelleHeure() {
+  return 'heure locale';
 }
 
 export function listeHoraires(boutique) {
