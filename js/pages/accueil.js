@@ -1,5 +1,6 @@
 import { installerCadre, animerApparitions, blocErreur } from '../cadre.js';
 import { mondes, produits } from '../api.js';
+import { afficherEncartFetes } from '../encart-fetes.js';
 import { carteProduit } from '../carte-produit.js';
 import { echapper } from '../format.js';
 import { gabaritRecherche, installerRechercheBoutique, memoriserMondes } from '../recherche-boutique.js';
@@ -63,3 +64,4 @@ async function chargerProduits() {
 
 chargerMondes();
 chargerProduits();
+afficherEncartFetes(document.getElementById('encart-fetes'));

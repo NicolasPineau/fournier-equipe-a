@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /fournier-equipe-a/panier.html
+Disallow: /fournier-equipe-a/compte.html
+Allow: /
+
+Sitemap: https://nicolaspineau.github.io/fournier-equipe-a/sitemap.xml
