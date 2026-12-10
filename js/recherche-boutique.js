@@ -1,7 +1,7 @@
 // Champ « Trouver ma boutique » avec liste de suggestions.
 
 import { brancherRecherche } from './recherche.js';
-import { choisirBoutique } from './boutique-courante.js';
+import { choisirBoutique, confirmerChangement } from './boutique-courante.js';
 import { echapper } from './format.js';
 
 const NOMS_MONDES = {};
@@ -64,6 +64,10 @@ export function installerRechercheBoutique(formulaire) {
   panneau.addEventListener('click', (e) => {
     const lien = e.target.closest('a.suggestion');
     if (!lien) return;
+    if (!confirmerChangement(lien.dataset.id)) {
+      e.preventDefault();
+      return;
+    }
     const b = derniers.find((x) => x.id === lien.dataset.id);
     if (b) choisirBoutique(b);
   });
