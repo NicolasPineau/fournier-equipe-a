@@ -2,8 +2,8 @@ import { installerCadre, blocErreur } from '../cadre.js';
 import { produit as chargerProduit } from '../api.js';
 import { echapper, prix, parametre, CATEGORIES } from '../format.js';
 import { boutiqueCourante } from '../boutique-courante.js';
-import { blocAllergenes } from '../allergenes.js';
-import { photoProduit } from '../carte-produit.js';
+import { blocAllergenes, allergenesRenseignes } from '../allergenes.js';
+import { photoProduit, SECOURS_PHOTO } from '../carte-produit.js';
 
 installerCadre('carte');
 
@@ -19,12 +19,19 @@ if (parametre('boutique')) {
   retour.textContent = '← Retour à l\'accueil';
 }
 
+// La commande en ligne ouvre au sprint 2. Les produits dont les allergènes
+// ne sont pas encore renseignés ne sont pas mis en vente.
+function boutonPanier(p) {
+  const texte = allergenesRenseignes(p) ? 'Ajouter au panier' : 'Bientôt disponible à la commande';
+  return `<p><button type="button" class="btn btn-berry" disabled>${texte}</button></p>`;
+}
+
 function afficher(p) {
   document.title = `${p.nom} — Maison Fournier`;
   fiche.innerHTML = `
     <div class="fiche">
       <div class="fiche-media">
-        <img src="${photoProduit(p)}" width="900" height="675" alt="${echapper(p.nom)}">
+        <img src="${photoProduit(p)}" width="900" height="675" alt="${echapper(p.nom)}" ${SECOURS_PHOTO}>
         ${p.nouveau ? '<span class="pc-badge">Nouveau</span>' : ''}
       </div>
       <div class="fiche-infos">
@@ -32,7 +39,7 @@ function afficher(p) {
         <h1>${echapper(p.nom)}</h1>
         <p class="fiche-desc">${echapper(p.description)}</p>
         <p class="fiche-prix">${prix(p.prix)}</p>
-        ${idBoutique ? '' : '<p><a class="btn btn-berry" href="boutiques.html">Choisir ma boutique</a></p>'}
+        ${idBoutique ? boutonPanier(p) : '<p><a class="btn btn-berry" href="boutiques.html">Choisir ma boutique</a></p>'}
         ${blocAllergenes(p)}
       </div>
     </div>`;
