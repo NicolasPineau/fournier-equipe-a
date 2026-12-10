@@ -197,3 +197,7 @@
 .confirmation .numero { font-family: var(--ff-display); font-size: 1.6rem; color: var(--crust); }
 .ajout-panier { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
 .ajout-panier input { width: 5em; padding: .5rem; border: 1px solid var(--line); border-radius: 10px; }
+
+/* Pages de référencement */
+.liens-seo { columns: 2 16rem; padding-left: 1.1rem; }
+.liens-seo li { margin-bottom: .3rem; break-inside: avoid; }
