@@ -162,3 +162,42 @@
 /* Allergènes non renseignés ou absents */
 .allergenes-absents { margin: 0; padding: .8rem 1rem; border-radius: 12px; background: #fdecea; color: #8a1f11; font-weight: 600; font-size: .92rem; }
 .allergenes-aucun { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+
+/* En-tête : compte, panier, changement de boutique */
+.nav-actions { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.lien-changer { font-size: .82rem; color: var(--ink-soft); text-decoration: underline; }
+.lien-compte, .lien-panier { font-weight: 600; font-size: .92rem; color: var(--crust); white-space: nowrap; }
+.compteur-panier { display: inline-block; min-width: 1.5em; padding: 0 .4em; border-radius: var(--radius-pill); background: var(--crust); color: var(--cream); font-size: .78rem; text-align: center; }
+
+/* Formulaires (compte, commande) */
+.formulaire { max-width: 520px; }
+.formulaire label { display: block; font-weight: 600; font-size: .9rem; margin: .9rem 0 .3rem; }
+.formulaire input[type="text"], .formulaire input[type="email"], .formulaire input[type="password"],
+.formulaire input[type="tel"], .formulaire select, .formulaire textarea {
+  width: 100%; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit;
+}
+.formulaire .case { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
+.formulaire .case input { margin-top: .3rem; }
+.formulaire .btn { margin-top: 1.2rem; }
+.message-erreur { color: #8a1f11; font-weight: 600; margin-top: .8rem; }
+.message-ok { color: #2f6b2f; font-weight: 600; margin-top: .8rem; }
+.aide { font-size: .85rem; color: var(--ink-soft); }
+.colonnes-compte { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+/* Panier et commande */
+.etape { border-top: 1px dashed var(--line); padding-top: 1.4rem; margin-top: 1.6rem; }
+.etape h2 { font-size: 1.35rem; margin-bottom: .9rem; }
+.table-panier { width: 100%; border-collapse: collapse; }
+.table-panier th, .table-panier td { padding: .6rem .4rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table-panier td.nombre, .table-panier th.nombre { text-align: right; white-space: nowrap; }
+.table-panier input[type="number"] { width: 4.5em; padding: .3rem; border: 1px solid var(--line); border-radius: 8px; }
+.ligne-message { display: block; font-size: .85rem; color: var(--ink-soft); font-style: italic; }
+.totaux { margin-top: 1rem; text-align: right; }
+.totaux p { margin: .2rem 0; }
+.totaux .total { font-family: var(--ff-display); font-size: 1.5rem; color: var(--crust); font-weight: 600; }
+.lien-retirer { background: none; border: 0; color: #8a1f11; text-decoration: underline; cursor: pointer; font-size: .85rem; padding: 0; }
+.choix-commande { display: flex; gap: .8rem; flex-wrap: wrap; }
+.confirmation { padding: 1.6rem; border-radius: var(--radius-lg); background: var(--cream-deep); }
+.confirmation .numero { font-family: var(--ff-display); font-size: 1.6rem; color: var(--crust); }
+.ajout-panier { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.ajout-panier input { width: 5em; padding: .5rem; border: 1px solid var(--line); border-radius: 10px; }
