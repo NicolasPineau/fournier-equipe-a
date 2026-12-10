@@ -49,10 +49,7 @@ export function ajouter(boutique, produit, quantite = 1, message = '') {
   let p = panier();
   if (p.boutique && p.boutique.id !== boutique.id) p = vide();
   p.boutique = { id: boutique.id, nom: boutique.nom };
-  const ligne = {
-    produit: produit.id, nom: produit.nom, prix: produit.prix, categorie: produit.categorie,
-    personnalisable: !!produit.personnalisable, quantite: 0,
-  };
+  const ligne = { produit: produit.id, nom: produit.nom, prix: produit.prix, categorie: produit.categorie, quantite: 0 };
   if (message) ligne.message = message;
   let existante = p.lignes.find((l) => memeLigne(l, ligne));
   if (!existante) {
@@ -74,20 +71,5 @@ export function changerQuantite(index, quantite) {
 export function retirer(index) {
   const p = panier();
   p.lignes.splice(index, 1);
-  enregistrer(p);
-}
-
-/** Change le message d'une ligne ; deux lignes identiques sont regroupées. */
-export function changerMessage(index, message) {
-  const p = panier();
-  const ligne = p.lignes[index];
-  if (!ligne) return;
-  if (message) ligne.message = message;
-  else delete ligne.message;
-  const doublon = p.lignes.findIndex((l, i) => i !== index && memeLigne(l, ligne));
-  if (doublon >= 0) {
-    p.lignes[doublon].quantite = Math.min(QUANTITE_MAX, p.lignes[doublon].quantite + ligne.quantite);
-    p.lignes.splice(index, 1);
-  }
   enregistrer(p);
 }

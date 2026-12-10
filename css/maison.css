@@ -206,11 +206,3 @@
 .encart-fetes { padding: 1.3rem 1.6rem; border-radius: var(--radius-lg); background: var(--butter); color: var(--crust); }
 .encart-fetes p { margin: 0 0 .5rem; }
 .precommande-badge { display: inline-block; padding: .1rem .6rem; border-radius: var(--radius-pill); background: var(--crust); color: var(--cream); font-size: .78rem; font-weight: 700; }
-
-/* Message personnalisé, Mes commandes */
-.ajout-panier .champ-message { flex-basis: 100%; max-width: 520px; }
-.ajout-panier .champ-message label { margin-top: 0; }
-.mention-message { font-weight: 600; color: var(--crust); }
-.table-panier textarea { width: 100%; min-width: 12rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .88rem; }
-.commande-item { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
-.commande-item h2 { font-size: 1.2rem; margin-bottom: .4rem; }
