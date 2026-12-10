@@ -1,6 +1,6 @@
 import { installerCadre, blocErreur, toast } from '../cadre.js';
 import { produit as chargerProduit, produits as carteBoutique, boutique as chargerBoutique } from '../api.js';
-import { echapper, prix, parametre, CATEGORIES } from '../format.js';
+import { echapper, prix, parametre, CATEGORIES, decrirePage } from '../format.js';
 import { boutiqueCourante, confirmerChangement } from '../boutique-courante.js';
 import { ajouter, QUANTITE_MAX } from '../panier.js';
 import { blocAllergenes, allergenesRenseignes } from '../allergenes.js';
@@ -69,6 +69,7 @@ async function brancherAjout(p) {
 
 function afficher(p) {
   document.title = `${p.nom} — Maison Fournier`;
+  decrirePage(`${p.nom} Maison Fournier : ${p.description} ${prix(p.prix)}.`);
   fiche.innerHTML = `
     <div class="fiche">
       <div class="fiche-media">

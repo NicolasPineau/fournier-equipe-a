@@ -201,3 +201,8 @@
 .confirmation .numero { font-family: var(--ff-display); font-size: 1.6rem; color: var(--crust); }
 .ajout-panier { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
 .ajout-panier input { width: 5em; padding: .5rem; border: 1px solid var(--line); border-radius: 10px; }
+
+/* Encart des précommandes de fêtes */
+.encart-fetes { padding: 1.3rem 1.6rem; border-radius: var(--radius-lg); background: var(--butter); color: var(--crust); }
+.encart-fetes p { margin: 0 0 .5rem; }
+.precommande-badge { display: inline-block; padding: .1rem .6rem; border-radius: var(--radius-pill); background: var(--crust); color: var(--cream); font-size: .78rem; font-weight: 700; }

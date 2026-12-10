@@ -1,5 +1,5 @@
 import { installerCadre, blocErreur } from '../cadre.js';
-import { boutique as chargerBoutique, horloge, verifierPromo, passerCommande } from '../api.js';
+import { config, boutique as chargerBoutique, horloge, verifierPromo, passerCommande } from '../api.js';
 import { echapper, prix } from '../format.js';
 import { panier, sousTotal, changerQuantite, retirer, viderPanier, QUANTITE_MAX } from '../panier.js';
 import { compteConnecte } from '../session.js';
@@ -18,7 +18,14 @@ const etat = {
   aujourdhui: null,
   retrait: null,
   promo: null, // { code, remise_pourcent, message }
+  horloge: null,
+  precommande: false,
+  invite: null, // commande sans compte : { prenom, email, telephone }
 };
+
+// BIENVENUE est l'offre de création de compte : réservée aux clients connectés.
+const CODE_BIENVENUE = 'BIENVENUE';
+const PRECOMMANDE_JOURS = 7;
 
 function heureLocale(minutes) {
   const h = Math.floor(minutes / 60);
@@ -65,12 +72,34 @@ function tablePanier(p) {
 
 // --- Créneau --------------------------------------------------------------
 
+/** Le panier se prête à une précommande s'il ne contient que des produits de fêtes. */
+function precommandePossible() {
+  const p = panier();
+  return p.lignes.length > 0 && p.lignes.every((l) => l.categorie === 'fetes');
+}
+
+function calculerJours() {
+  const options = etat.precommande
+    ? { nombreJours: PRECOMMANDE_JOURS + 1, dernierJour: null }
+    : { nombreJours: 2 };
+  if (etat.precommande) {
+    const annee = etat.horloge.tgs.slice(0, 4);
+    options.dernierJour = `${annee}-12-24`;
+  }
+  const { aujourdhui, jours } = joursDeRetrait(etat.boutique, etat.horloge, options);
+  etat.aujourdhui = aujourdhui;
+  etat.jours = jours;
+}
+
 function blocCreneau() {
+  const casePrecommande = precommandePossible()
+    ? `<div class="formulaire"><label class="case"><input type="checkbox" id="precommande"${etat.precommande ? ' checked' : ''}> Précommande de fêtes (retrait jusqu'à 7 jours à l'avance, au plus tard le 24 décembre)</label></div>`
+    : '';
   if (!etat.jours.length) {
-    return '<p>Aucun créneau de retrait n\'est disponible aujourd\'hui ni demain dans cette boutique. Merci de réessayer plus tard ou de choisir une autre boutique.</p>';
+    return `${casePrecommande}<p>Aucun créneau de retrait n'est disponible ${etat.precommande ? 'pour une précommande' : 'aujourd\'hui ni demain'} dans cette boutique. Merci de réessayer plus tard ou de choisir une autre boutique.</p>`;
   }
   const jours = etat.jours.map((j) => `<option value="${j.date}">${echapper(libelleJour(j.date))}</option>`).join('');
-  return `
+  return `${casePrecommande}
     <div class="formulaire">
       <label for="jour-retrait">Jour de retrait</label>
       <select id="jour-retrait">${jours}</select>
@@ -115,9 +144,12 @@ async function appliquerPromo(e) {
   etat.promo = null;
   message.className = '';
   message.textContent = '';
-  if (code) {
+  if (code === CODE_BIENVENUE && !compteConnecte()) {
+    message.className = 'message-erreur';
+    message.textContent = 'Créez un compte pour profiter de -20 % sur votre première commande';
+  } else if (code) {
     try {
-      const r = await verifierPromo(code);
+      const r = await verifierPromo(code, etat.invite?.email);
       if (r.valide) etat.promo = { code, remise_pourcent: r.remise_pourcent };
       message.className = r.valide ? 'message-ok' : 'message-erreur';
       message.textContent = r.message;
@@ -140,14 +172,15 @@ function afficherRecapitulatif() {
   const lignes = p.lignes.map((l) => `<li>${l.quantite} × ${echapper(l.nom)}${l.message ? ` — message : « ${echapper(l.message)} »` : ''}</li>`).join('');
   zoneRecap.innerHTML = `
     <p><strong>Boutique :</strong> ${echapper(p.boutique.nom)}</p>
-    <p><strong>Retrait :</strong> ${echapper(libelleRetrait()) || '<em>choisissez un créneau</em>'}</p>
+    <p><strong>Retrait :</strong> ${echapper(libelleRetrait()) || '<em>choisissez un créneau</em>'}${etat.precommande ? ' <span class="precommande-badge">Précommande</span>' : ''}</p>
+    ${etat.invite ? `<p><strong>Client :</strong> ${echapper(etat.invite.prenom)}, ${echapper(etat.invite.email)}${etat.invite.telephone ? `, ${echapper(etat.invite.telephone)}` : ''}</p>` : ''}
     <ul>${lignes}</ul>
     <div class="totaux">
       <p>Sous-total : ${prix(st)}</p>
       ${etat.promo ? `<p>Remise ${echapper(etat.promo.code)} (−${etat.promo.remise_pourcent} %) : −${prix(remise)}</p>` : ''}
       <p class="total">Total à régler en boutique : ${prix(st - remise)}</p>
     </div>
-    <button type="button" class="btn btn-berry" id="valider"${etat.retrait ? '' : ' disabled'}>Valider la commande</button>
+    <button type="button" class="btn btn-berry" id="valider"${etat.retrait && (compteConnecte() || etat.invite) ? '' : ' disabled'}>Valider la commande</button>
     <p class="message-erreur" role="alert" id="commande-erreur"></p>`;
   document.getElementById('valider').addEventListener('click', valider);
 }
@@ -164,6 +197,8 @@ async function valider() {
       retrait: etat.retrait.instant,
       lignes: p.lignes.map((l) => ({ produit: l.produit, quantite: l.quantite, ...(l.message ? { message: l.message } : {}) })),
       ...(etat.promo ? { code_promo: etat.promo.code } : {}),
+      ...(etat.precommande ? { precommande: true } : {}),
+      ...(compteConnecte() ? {} : { invite: etat.invite }),
     });
     window.gtag?.('event', 'purchase', { transaction_id: commande.numero, value: commande.total });
     viderPanier();
@@ -181,7 +216,9 @@ function afficherConfirmation(commande) {
       <p>Merci ! Votre commande sera prête à l'heure indiquée. Règlement en boutique au moment du retrait.</p>
       <p><strong>Retrait :</strong> ${echapper(commande.boutique.nom)}, ${echapper(libelleRetrait())}</p>
       <p><strong>Total :</strong> ${prix(commande.total)}${commande.remise ? ` (remise de ${prix(commande.remise)} incluse)` : ''}</p>
-    </div>`;
+      ${commande.precommande ? '<p><span class="precommande-badge">Précommande</span></p>' : ''}
+    </div>
+    ${commande.avec_compte ? '' : '<p class="mt-3">Créez un compte pour suivre vos prochaines commandes. <a href="compte.html#form-inscription">Créer mon compte</a></p>'}`;
 }
 
 // --- Assemblage -----------------------------------------------------------
@@ -194,17 +231,26 @@ async function afficher() {
   }
 
   let html = `<section>${tablePanier(p)}</section>`;
-  if (!compteConnecte()) {
+  if (!compteConnecte() && !etat.invite) {
+    let sansCompte = false;
+    try {
+      sansCompte = (await config()).commande_sans_compte;
+    } catch {
+      // Sans configuration, seule la commande avec compte est proposée.
+    }
     html += `
       <section class="etape">
         <h2>Pour commander</h2>
         <div class="choix-commande">
           <a class="btn btn-berry" href="compte.html?retour=panier.html">Me connecter</a>
           <a class="btn btn-crust" href="compte.html?retour=panier.html#form-inscription">Créer un compte</a>
+          ${sansCompte ? '<button type="button" class="btn btn-crust" id="sans-compte">Commander sans compte</button>' : ''}
         </div>
+        <div id="zone-invite"></div>
       </section>`;
     zone.innerHTML = html;
     brancherPanier();
+    document.getElementById('sans-compte')?.addEventListener('click', afficherFormulaireInvite);
     return;
   }
 
@@ -221,18 +267,65 @@ async function afficher() {
   try {
     const [b, h] = await Promise.all([chargerBoutique(p.boutique.id), horloge(p.boutique.id)]);
     etat.boutique = b;
-    const { aujourdhui, jours } = joursDeRetrait(b, h);
-    etat.aujourdhui = aujourdhui;
-    etat.jours = jours;
-    zoneCreneau.innerHTML = blocCreneau();
-    if (jours.length) {
-      document.getElementById('jour-retrait').addEventListener('change', remplirHeures);
-      document.getElementById('heure-retrait').addEventListener('change', choisirHeure);
-      remplirHeures();
-    }
+    etat.horloge = h;
+    if (!precommandePossible()) etat.precommande = false;
+    afficherCreneaux();
   } catch (err) {
     zoneCreneau.innerHTML = blocErreur(err, 'Les créneaux de retrait n\'ont pas pu être chargés.');
   }
+}
+
+function afficherCreneaux() {
+  calculerJours();
+  etat.retrait = null;
+  const zoneCreneau = document.getElementById('creneau');
+  zoneCreneau.innerHTML = blocCreneau();
+  document.getElementById('precommande')?.addEventListener('change', (e) => {
+    etat.precommande = e.target.checked;
+    afficherCreneaux();
+  });
+  if (etat.jours.length) {
+    document.getElementById('jour-retrait').addEventListener('change', remplirHeures);
+    document.getElementById('heure-retrait').addEventListener('change', choisirHeure);
+    remplirHeures();
+  } else {
+    afficherRecapitulatif();
+  }
+}
+
+// --- Commande sans compte ---------------------------------------------------
+
+function afficherFormulaireInvite() {
+  const zoneInvite = document.getElementById('zone-invite');
+  zoneInvite.innerHTML = `
+    <form class="formulaire" id="form-invite" novalidate>
+      <label for="inv-prenom">Prénom</label>
+      <input type="text" id="inv-prenom" autocomplete="given-name" required>
+      <label for="inv-email">Adresse email</label>
+      <input type="email" id="inv-email" autocomplete="email" required>
+      <label for="inv-tel">Téléphone (facultatif)</label>
+      <input type="tel" id="inv-tel" autocomplete="tel">
+      <label class="case"><input type="checkbox" id="inv-robot" required> Je ne suis pas un robot.</label>
+      <button type="submit" class="btn btn-berry">Continuer</button>
+      <p class="message-erreur" role="alert" id="inv-erreur"></p>
+    </form>`;
+  document.getElementById('form-invite').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const erreur = document.getElementById('inv-erreur');
+    const prenom = document.getElementById('inv-prenom').value.trim();
+    const email = document.getElementById('inv-email').value.trim();
+    const telephone = document.getElementById('inv-tel').value.trim();
+    if (!prenom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      erreur.textContent = 'Merci d\'indiquer votre prénom et une adresse email valide.';
+      return;
+    }
+    if (!document.getElementById('inv-robot').checked) {
+      erreur.textContent = 'Merci de cocher la case « Je ne suis pas un robot ».';
+      return;
+    }
+    etat.invite = { prenom, email, ...(telephone ? { telephone } : {}) };
+    afficher();
+  });
 }
 
 function brancherPanier() {
