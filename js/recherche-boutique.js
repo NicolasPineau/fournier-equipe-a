@@ -1,7 +1,7 @@
 // Champ « Trouver ma boutique » avec liste de suggestions.
 
 import { brancherRecherche } from './recherche.js';
-import { choisirBoutique } from './boutique-courante.js';
+import { choisirBoutique, confirmerChangement } from './boutique-courante.js';
 import { echapper } from './format.js';
 
 const NOMS_MONDES = {};
@@ -18,6 +18,7 @@ function ligne(b) {
       <a class="suggestion" href="boutique.html?id=${encodeURIComponent(b.id)}" data-id="${echapper(b.id)}">
         <span class="suggestion-nom">${echapper(b.nom)}</span>
         <span class="suggestion-lieu">${echapper(b.ville)} · ${echapper(monde)}</span>
+        <span class="suggestion-lieu">${echapper(b.adresse)}</span>
       </a>
     </li>`;
 }
@@ -32,7 +33,7 @@ export function installerRechercheBoutique(formulaire) {
     champ.setAttribute('aria-expanded', 'false');
   }
 
-  function afficher(resultats, texte) {
+  function afficher(resultats) {
     if (resultats === null) {
       derniers = [];
       panneau.innerHTML = '';
@@ -42,7 +43,7 @@ export function installerRechercheBoutique(formulaire) {
     derniers = resultats;
     panneau.innerHTML = resultats.length
       ? `<ul role="listbox" aria-label="Boutiques trouvées">${resultats.map(ligne).join('')}</ul>`
-      : `<p class="suggestions-vide">Aucune boutique ne correspond à « ${echapper(texte)} ».</p>`;
+      : '<p class="suggestions-vide">Aucune boutique ne correspond à votre recherche. Essayez avec le nom d\'une ville ou d\'un monde.</p>';
     panneau.hidden = false;
     champ.setAttribute('aria-expanded', 'true');
   }
@@ -63,6 +64,10 @@ export function installerRechercheBoutique(formulaire) {
   panneau.addEventListener('click', (e) => {
     const lien = e.target.closest('a.suggestion');
     if (!lien) return;
+    if (!confirmerChangement(lien.dataset.id)) {
+      e.preventDefault();
+      return;
+    }
     const b = derniers.find((x) => x.id === lien.dataset.id);
     if (b) choisirBoutique(b);
   });
