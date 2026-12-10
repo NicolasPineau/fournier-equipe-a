@@ -50,6 +50,11 @@ export function config() {
   return requete('/config');
 }
 
+/** Heure de jeu courante : { tgs, en_pause, vitesse, demarree }. */
+export function horlogeJeu() {
+  return requete('/horloge-jeu');
+}
+
 // --- Mondes et boutiques -------------------------------------------------
 
 export async function mondes() {
