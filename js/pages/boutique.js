@@ -4,6 +4,7 @@ import { echapper, parametre, CATEGORIES } from '../format.js';
 import { boutiqueCourante, choisirBoutique, confirmerChangement } from '../boutique-courante.js';
 import { panier } from '../panier.js';
 import { listeHoraires } from '../horaires.js';
+import { afficherEncartFetes } from '../encart-fetes.js';
 import { carteProduit } from '../carte-produit.js';
 import { photoBoutique } from '../photo-boutique.js';
 import { gabaritRecherche, installerRechercheBoutique, memoriserMondes } from '../recherche-boutique.js';
@@ -106,3 +107,4 @@ async function demarrerSansBoutique() {
 
 if (idBoutique) demarrer();
 else demarrerSansBoutique();
+afficherEncartFetes(document.getElementById('encart-fetes'));
