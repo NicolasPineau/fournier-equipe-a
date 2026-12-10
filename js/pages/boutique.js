@@ -1,8 +1,7 @@
 import { installerCadre, animerApparitions, blocErreur } from '../cadre.js';
 import { boutique as chargerBoutique, mondes, produits } from '../api.js';
 import { echapper, parametre, CATEGORIES } from '../format.js';
-import { boutiqueCourante, choisirBoutique, confirmerChangement } from '../boutique-courante.js';
-import { panier } from '../panier.js';
+import { boutiqueCourante, choisirBoutique } from '../boutique-courante.js';
 import { listeHoraires } from '../horaires.js';
 import { carteProduit } from '../carte-produit.js';
 import { photoBoutique } from '../photo-boutique.js';
@@ -60,10 +59,6 @@ onglets.addEventListener('click', (e) => {
 });
 
 async function demarrer() {
-  if (!confirmerChangement(idBoutique)) {
-    window.location.replace(`boutique.html?id=${encodeURIComponent(panier().boutique.id)}`);
-    return;
-  }
   try {
     const [b, listeMondes] = await Promise.all([chargerBoutique(idBoutique), mondes()]);
     choisirBoutique(b);
