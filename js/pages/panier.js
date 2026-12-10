@@ -1,7 +1,8 @@
 import { installerCadre, blocErreur } from '../cadre.js';
 import { config, horloge, verifierPromo, passerCommande } from '../api.js';
 import { echapper, prix } from '../format.js';
-import { panier, sousTotal, changerQuantite, retirer, viderPanier, QUANTITE_MAX } from '../panier.js';
+import { panier, sousTotal, changerQuantite, changerMessage, retirer, viderPanier, QUANTITE_MAX } from '../panier.js';
+import { LONGUEUR_MAX_MESSAGE } from '../message-gateau.js';
 import { compteConnecte } from '../session.js';
 import { joursDeRetrait, ajouterJours } from '../creneaux.js';
 
@@ -45,7 +46,9 @@ function libelleRetrait() {
 function tablePanier(p) {
   const lignes = p.lignes.map((l, i) => `
     <tr>
-      <td>${echapper(l.nom)}${l.message ? `<span class="ligne-message">Message : « ${echapper(l.message)} »</span>` : ''}</td>
+      <td>${echapper(l.nom)}${l.personnalisable ? `
+        <label class="ligne-message" for="msg-${i}">Message à écrire sur le gâteau (${LONGUEUR_MAX_MESSAGE} caractères max.)</label>
+        <textarea id="msg-${i}" data-message="${i}" rows="2" maxlength="${LONGUEUR_MAX_MESSAGE}">${echapper(l.message ?? '')}</textarea>` : ''}</td>
       <td class="nombre">${prix(l.prix)}</td>
       <td class="nombre">
         <label class="visually-hidden" for="qte-${i}">Quantité</label>
@@ -317,6 +320,12 @@ function brancherPanier() {
   zone.querySelectorAll('input[data-index]').forEach((champ) => {
     champ.addEventListener('change', () => {
       changerQuantite(Number(champ.dataset.index), Number(champ.value));
+      afficher();
+    });
+  });
+  zone.querySelectorAll('textarea[data-message]').forEach((champ) => {
+    champ.addEventListener('change', () => {
+      changerMessage(Number(champ.dataset.message), champ.value.trim());
       afficher();
     });
   });

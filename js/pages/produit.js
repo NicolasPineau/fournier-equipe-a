@@ -3,6 +3,7 @@ import { produit as chargerProduit, produits as carteBoutique, boutique as charg
 import { echapper, prix, parametre, CATEGORIES } from '../format.js';
 import { boutiqueCourante, confirmerChangement } from '../boutique-courante.js';
 import { ajouter, QUANTITE_MAX } from '../panier.js';
+import { champMessage, brancherChampMessage } from '../message-gateau.js';
 import { blocAllergenes } from '../allergenes.js';
 import { photoProduit, SECOURS_PHOTO } from '../carte-produit.js';
 
@@ -33,8 +34,10 @@ function afficher(p) {
         <h1>${echapper(p.nom)}</h1>
         <p class="fiche-desc">${echapper(p.description)}</p>
         <p class="fiche-prix">${prix(p.prix)}</p>
+        ${p.personnalisable ? '<p class="mention-message">Message personnalisé possible</p>' : ''}
         ${idBoutique ? `
           <form class="ajout-panier" id="ajout-panier" novalidate>
+            ${p.personnalisable ? `<div class="formulaire champ-message">${champMessage('message-gateau')}</div>` : ''}
             <label for="quantite">Quantité</label>
             <input type="number" id="quantite" min="1" max="${QUANTITE_MAX}" value="1">
             <button type="submit" class="btn btn-berry">Ajouter au panier</button>
@@ -67,12 +70,18 @@ async function brancherAjout(p) {
     erreur.textContent = err.message;
     return;
   }
+  const champ = p.personnalisable ? brancherChampMessage('message-gateau') : null;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     erreur.textContent = '';
+    const message = champ ? champ.value.trim() : '';
     const quantite = Math.max(1, Math.min(QUANTITE_MAX, Math.round(Number(document.getElementById('quantite').value)) || 1));
     if (!confirmerChangement(boutique.id)) return;
-    ajouter(boutique, p, quantite);
+    ajouter(boutique, p, quantite, message);
+    if (champ) {
+      champ.value = '';
+      champ.dispatchEvent(new Event('input'));
+    }
     window.gtag?.('event', 'add_to_cart', { item_id: p.id, quantity: quantite });
     toast(`${quantite} × ${p.nom} ajouté au panier.`);
   });
