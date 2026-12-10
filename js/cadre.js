@@ -5,6 +5,7 @@ import { echapper } from './format.js';
 import { boutiqueCourante } from './boutique-courante.js';
 import { nombreArticles } from './panier.js';
 import { compteConnecte } from './session.js';
+import { installerConsentement } from './consentement.js';
 
 const PAGES = [
   { href: 'index.html', libelle: 'Accueil', cle: 'accueil' },
@@ -32,7 +33,8 @@ function entete(pageActive) {
 
   const compte = compteConnecte();
   const lienCompte = compte
-    ? `<a href="compte.html" class="lien-compte" title="Mon compte"><span aria-hidden="true">👤</span> ${echapper(compte.prenom)}</a>`
+    ? `<a href="commandes.html" class="lien-compte">Mes commandes</a>
+       <a href="compte.html" class="lien-compte" title="Mon compte"><span aria-hidden="true">👤</span> ${echapper(compte.prenom)}</a>`
     : '<a href="compte.html" class="lien-compte">Se connecter</a>';
   const n = nombreArticles();
   const lienPanier = `<a href="panier.html" class="lien-panier" aria-label="Panier, ${n} article${n > 1 ? 's' : ''}"><span aria-hidden="true">🛒</span> <span class="compteur-panier">${n}</span></a>`;
@@ -92,7 +94,7 @@ function pied() {
       </div>
       <div class="footer-bottom">
         <span>&copy; 2187 Maison Fournier. Tous droits réservés.</span>
-        <span class="footer-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="cookies.html">Cookies et stockage local</a></span>
+        <span class="footer-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="cookies.html">Cookies et stockage local</a> · <a href="cookies.html" data-gerer-cookies>Gérer mes cookies</a></span>
         <span>Design d'après <a href="https://uicookies.com/" target="_blank" rel="noopener">Crumb de uiCookies</a>.</span>
       </div>
     </div>
@@ -164,6 +166,7 @@ export function installerCadre(pageActive) {
   window.gtag?.('set', { transport_url: `${API_URL}/collecte` });
   document.getElementById('entete').outerHTML = entete(pageActive);
   document.getElementById('pied').outerHTML = pied();
+  installerConsentement();
   document.addEventListener('panier:change', () => {
     const n = nombreArticles();
     document.querySelectorAll('.compteur-panier').forEach((c) => { c.textContent = n; });

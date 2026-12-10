@@ -1,7 +1,8 @@
 import { installerCadre, blocErreur } from '../cadre.js';
 import { config, boutique as chargerBoutique, horloge, verifierPromo, passerCommande } from '../api.js';
 import { echapper, prix } from '../format.js';
-import { panier, sousTotal, changerQuantite, retirer, viderPanier, QUANTITE_MAX } from '../panier.js';
+import { panier, sousTotal, changerQuantite, changerMessage, retirer, viderPanier, QUANTITE_MAX } from '../panier.js';
+import { erreurMessage, LONGUEUR_MAX_MESSAGE } from '../message-gateau.js';
 import { compteConnecte } from '../session.js';
 import { joursDeRetrait } from '../creneaux.js';
 import { libelleHeure } from '../horaires.js';
@@ -52,7 +53,10 @@ function libelleRetrait() {
 function tablePanier(p) {
   const lignes = p.lignes.map((l, i) => `
     <tr>
-      <td>${echapper(l.nom)}${l.message ? `<span class="ligne-message">Message : « ${echapper(l.message)} »</span>` : ''}</td>
+      <td>${echapper(l.nom)}${l.personnalisable ? `
+        <label class="ligne-message" for="msg-${i}">Message à écrire sur le gâteau (${LONGUEUR_MAX_MESSAGE} caractères max.)</label>
+        <textarea id="msg-${i}" data-message="${i}" rows="2" maxlength="${LONGUEUR_MAX_MESSAGE}">${echapper(l.message ?? '')}</textarea>
+        <span class="message-erreur" role="alert" id="msg-${i}-erreur"></span>` : ''}</td>
       <td class="nombre">${prix(l.prix)}</td>
       <td class="nombre">
         <label class="visually-hidden" for="qte-${i}">Quantité</label>
@@ -189,6 +193,11 @@ async function valider() {
   const bouton = document.getElementById('valider');
   const erreur = document.getElementById('commande-erreur');
   const p = panier();
+  const refus = p.lignes.map((l) => (l.message ? erreurMessage(l.message) : null)).find(Boolean);
+  if (refus) {
+    erreur.textContent = refus;
+    return;
+  }
   bouton.disabled = true;
   erreur.textContent = '';
   try {
@@ -332,6 +341,22 @@ function brancherPanier() {
   zone.querySelectorAll('input[data-index]').forEach((champ) => {
     champ.addEventListener('change', () => {
       changerQuantite(Number(champ.dataset.index), Number(champ.value));
+      afficher();
+    });
+  });
+  zone.querySelectorAll('textarea[data-message]').forEach((champ) => {
+    const erreur = document.getElementById(`${champ.id}-erreur`);
+    champ.addEventListener('input', () => {
+      erreur.textContent = erreurMessage(champ.value) ?? '';
+    });
+    champ.addEventListener('change', () => {
+      const message = champ.value.trim();
+      const refus = erreurMessage(message);
+      if (refus) {
+        erreur.textContent = refus;
+        return;
+      }
+      changerMessage(Number(champ.dataset.message), message);
       afficher();
     });
   });
