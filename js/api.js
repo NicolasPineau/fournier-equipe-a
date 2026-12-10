@@ -23,6 +23,8 @@ async function requete(chemin, { methode = 'GET', corps } = {}) {
   try {
     reponse = await fetch(API_URL + chemin, {
       method: methode,
+      // Données toujours relues sur le serveur : aucune réponse en cache.
+      cache: 'no-store',
       headers: entetes,
       body: corps === undefined ? undefined : JSON.stringify(corps),
     });
