@@ -1,7 +1,7 @@
 import { installerCadre, blocErreur } from '../cadre.js';
 import { mondes, boutiques } from '../api.js';
 import { echapper, parametre } from '../format.js';
-import { choisirBoutique, confirmerChangement } from '../boutique-courante.js';
+import { choisirBoutique } from '../boutique-courante.js';
 import { gabaritRecherche, installerRechercheBoutique, memoriserMondes } from '../recherche-boutique.js';
 
 installerCadre('boutiques');
@@ -65,10 +65,6 @@ voirPlus.addEventListener('click', () => {
 liste.addEventListener('click', (e) => {
   const lien = e.target.closest('a[data-id]');
   if (!lien) return;
-  if (!confirmerChangement(lien.dataset.id)) {
-    e.preventDefault();
-    return;
-  }
   const b = etat.chargees.find((x) => x.id === lien.dataset.id);
   if (b) choisirBoutique(b);
 });

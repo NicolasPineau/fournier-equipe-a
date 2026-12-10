@@ -1,10 +1,9 @@
-import { installerCadre, blocErreur, toast } from '../cadre.js';
-import { produit as chargerProduit, produits as carteBoutique, boutique as chargerBoutique } from '../api.js';
+import { installerCadre, blocErreur } from '../cadre.js';
+import { produit as chargerProduit } from '../api.js';
 import { echapper, prix, parametre, CATEGORIES } from '../format.js';
-import { boutiqueCourante, confirmerChangement } from '../boutique-courante.js';
-import { ajouter, QUANTITE_MAX } from '../panier.js';
+import { boutiqueCourante } from '../boutique-courante.js';
 import { blocAllergenes } from '../allergenes.js';
-import { photoProduit, SECOURS_PHOTO } from '../carte-produit.js';
+import { photoProduit } from '../carte-produit.js';
 
 installerCadre('carte');
 
@@ -25,7 +24,7 @@ function afficher(p) {
   fiche.innerHTML = `
     <div class="fiche">
       <div class="fiche-media">
-        <img src="${photoProduit(p)}" width="900" height="675" alt="${echapper(p.nom)}" ${SECOURS_PHOTO}>
+        <img src="${photoProduit(p)}" width="900" height="675" alt="${echapper(p.nom)}">
         ${p.nouveau ? '<span class="pc-badge">Nouveau</span>' : ''}
       </div>
       <div class="fiche-infos">
@@ -33,49 +32,10 @@ function afficher(p) {
         <h1>${echapper(p.nom)}</h1>
         <p class="fiche-desc">${echapper(p.description)}</p>
         <p class="fiche-prix">${prix(p.prix)}</p>
-        ${idBoutique ? `
-          <form class="ajout-panier" id="ajout-panier" novalidate>
-            <label for="quantite">Quantité</label>
-            <input type="number" id="quantite" min="1" max="${QUANTITE_MAX}" value="1">
-            <button type="submit" class="btn btn-berry">Ajouter au panier</button>
-          </form>
-          <p class="message-erreur" role="alert" id="ajout-erreur"></p>`
-          : '<p><a class="btn btn-berry" href="boutiques.html">Choisir ma boutique</a></p>'}
+        ${idBoutique ? '' : '<p><a class="btn btn-berry" href="boutiques.html">Choisir ma boutique</a></p>'}
         ${blocAllergenes(p)}
       </div>
     </div>`;
-}
-
-async function brancherAjout(p) {
-  const form = document.getElementById('ajout-panier');
-  if (!form) return;
-  const erreur = document.getElementById('ajout-erreur');
-  let boutique;
-  try {
-    const courante = boutiqueCourante();
-    const [carte, b] = await Promise.all([
-      carteBoutique(idBoutique),
-      courante?.id === idBoutique ? courante : chargerBoutique(idBoutique),
-    ]);
-    boutique = b;
-    if (!carte.some((x) => x.id === p.id)) {
-      form.querySelector('button').disabled = true;
-      erreur.textContent = 'Ce produit n\'est pas proposé dans votre boutique.';
-      return;
-    }
-  } catch (err) {
-    erreur.textContent = err.message;
-    return;
-  }
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    erreur.textContent = '';
-    const quantite = Math.max(1, Math.min(QUANTITE_MAX, Math.round(Number(document.getElementById('quantite').value)) || 1));
-    if (!confirmerChangement(boutique.id)) return;
-    ajouter(boutique, p, quantite);
-    window.gtag?.('event', 'add_to_cart', { item_id: p.id, quantity: quantite });
-    toast(`${quantite} × ${p.nom} ajouté au panier.`);
-  });
 }
 
 async function demarrer() {
@@ -84,9 +44,7 @@ async function demarrer() {
     return;
   }
   try {
-    const p = await chargerProduit(idProduit);
-    afficher(p);
-    if (idBoutique) brancherAjout(p);
+    afficher(await chargerProduit(idProduit));
   } catch (erreur) {
     fiche.innerHTML = blocErreur(erreur, 'Ce produit est introuvable.');
   }
