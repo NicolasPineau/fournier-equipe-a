@@ -2,6 +2,7 @@
 // Toutes les données affichées par le site passent par ce module.
 
 import { API_URL } from './config.js';
+import { jeton } from './session.js';
 
 export class ErreurApi extends Error {
   constructor(statut, code, message) {
@@ -15,6 +16,8 @@ export class ErreurApi extends Error {
 async function requete(chemin, { methode = 'GET', corps } = {}) {
   const entetes = { Accept: 'application/json' };
   if (corps !== undefined) entetes['Content-Type'] = 'application/json';
+  const j = jeton();
+  if (j) entetes.Authorization = `Bearer ${j}`;
 
   let reponse;
   try {
@@ -76,4 +79,40 @@ export async function produits(idBoutique) {
 
 export function produit(id) {
   return requete(`/produits/${enc(id)}`);
+}
+
+// --- Heure de la boutique -------------------------------------------------
+
+/** { heure_locale, decalage_minutes, valable_jusqu_a, tgs } */
+export function horloge(idBoutique) {
+  return requete(`/boutiques/${enc(idBoutique)}/horloge`);
+}
+
+// --- Comptes -------------------------------------------------------------
+
+export function creerCompte({ email, motDePasse, prenom }) {
+  return requete('/comptes', { methode: 'POST', corps: { email, mot_de_passe: motDePasse, prenom } });
+}
+
+/** { jeton, compte } */
+export function connexion({ email, motDePasse }) {
+  return requete('/connexion', { methode: 'POST', corps: { email, mot_de_passe: motDePasse } });
+}
+
+/** { compte, commandes } du client connecté. */
+export function moi() {
+  return requete('/moi');
+}
+
+// --- Commandes -----------------------------------------------------------
+
+/** { valide, remise_pourcent, message } */
+export function verifierPromo(code, email) {
+  const corps = { code };
+  if (email) corps.email = email;
+  return requete('/promo/verifier', { methode: 'POST', corps });
+}
+
+export function passerCommande(commande) {
+  return requete('/commandes', { methode: 'POST', corps: commande });
 }
